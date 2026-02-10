@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💘 14 de Febrero 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #FFF5EC, #9FD8CB);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: #ffffffee;
+  padding: 30px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  max-width: 360px;
+  z-index: 10;
+}
+
+h1 {
+  color: #B76E79;
+}
+
+p {
+  color: #444;
+  font-size: 16px;
+}
+
+button {
+  margin: 12px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #F2B8C6;
+  color: white;
+}
+
+#no {
+  background: #9FD8CB;
+  color: #333;
+}
+
+/* 🪳 Cucarachas mariachi */
+.cucaracha {
+  position: absolute;
+  font-size: 42px;
+  animation: bailar 2s infinite alternate;
+}
+
+@keyframes bailar {
+  0% { transform: rotate(-10deg) translateY(0); }
+  50% { transform: rotate(10deg) translateY(-15px); }
+  100% { transform: rotate(-10deg) translateY(0); }
+}
+
+/* ✨ Texto flotante */
+.texto-flotante {
+  position: absolute;
+  font-size: 20px;
+  font-weight: bold;
+  color: #B76E79;
+  animation: flotar 4s ease-out forwards;
+}
+
+@keyframes flotar {
+  0% { opacity: 0; transform: translateY(30px); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-80px); }
+}
+
+/* 🧶 Crochet */
+.crochet {
+  position: absolute;
+  font-size: 36px;
+  animation: crochetFlota 6s linear infinite;
+}
+
+@keyframes crochetFlota {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <h1>✨ Tengo algo que preguntarte ✨</h1>
+  <p>
+    Este 14 de febrero no quiero algo común…<br>
+    quiero risas, complicidad y pasarla contigo 💕<br><br>
+    ¿Te gustaría pasar este 14 de febrero conmigo? 💘
+  </p>
+
+  <button id="yes" onclick="aceptar()">💖 SÍ 💖</button>
+  <button id="no" onclick="nope()">🙈 No…</button>
+</div>
+
+<!-- 🎶 Música -->
+<audio id="mariachi">
+  <source src="https://archive.org/download/la-cucaracha_202010/La%20Cucaracha.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function aceptar() {
+  document.body.innerHTML = `
+  <h1 style="color:#B76E79;text-align:center;">
+  💖 ¡Sabía que dirías que sí! 💖<br><br>
+  Entonces queda oficial:<br>
+  <b>este 14 de febrero es nuestro</b> ✨🥂<br><br>
+  🧶💖
+  </h1>`;
+}
+
+function nope() {
+  document.getElementById("no").style.display = "none";
+  document.getElementById("mariachi").play();
+
+  // 🪳 Cucarachas mariachi
+  for (let i = 0; i < 10; i++) {
+    let c = document.createElement("div");
+    c.className = "cucaracha";
+    c.innerHTML = "🪳🤠🎺🎸";
+    c.style.top = Math.random() * window.innerHeight + "px";
+    c.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(c);
+  }
+
+  // ✨ Textos flotantes
+  const frases = [
+    "¡Ándale! di que sí 💘",
+    "Eso no se rechaza 😏",
+    "El amor se teje 🧶",
+    "Di que síii 💖"
+  ];
+
+  for (let i = 0; i < 6; i++) {
+    let t = document.createElement("div");
+    t.className = "texto-flotante";
+    t.innerText = frases[Math.floor(Math.random() * frases.length)];
+    t.style.left = Math.random() * window.innerWidth + "px";
+    t.style.top = Math.random() * window.innerHeight + "px";
+    document.body.appendChild(t);
+
+    setTimeout(() => t.remove(), 4000);
+  }
+
+  // 🧶 Crochet flotando
+  const crochetItems = ["🧶", "💖", "🪡", "🧵"];
+  for (let i = 0; i < 12; i++) {
+    let cr = document.createElement("div");
+    cr.className = "crochet";
+    cr.innerText = crochetItems[Math.floor(Math.random() * crochetItems.length)];
+    cr.style.left = Math.random() * window.innerWidth + "px";
+    cr.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(cr);
+
+    setTimeout(() => cr.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
